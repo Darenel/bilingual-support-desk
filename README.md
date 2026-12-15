@@ -4,6 +4,22 @@
 
 A local support desk for handling English and Spanish requests by organization. It includes a team dashboard, secure sessions, and a public widget for starting and following conversations.
 
+## When two agents reply at once
+
+A stale update returns HTTP 409 so an agent can reload the conversation before trying again. The [API checks](tests/api.integration.test.mjs) and [operational checks](tests/operational.integration.test.mjs) also cover access boundaries between organizations.
+
+~~~mermaid
+flowchart LR
+    Widget[Customer widget] --> Desk[Next.js]
+    Team[Agent dashboard] --> Desk
+    Desk --> DB[(SQLite)]
+    Desk -.-> Analyzer[Optional Python analysis]
+~~~
+
+**Local verification · 14 Dec 2026** — Four Node tests, four Python tests and 15 integration checks passed locally, including runs with demo reset enabled and disabled. See [Verification](#verification) for the commands.
+
+[View the case study](https://darenel.dev/work/bilingual-support-desk)
+
 ## Run locally
 
 Requires Node.js 24 or later and Python 3.11 or later.
